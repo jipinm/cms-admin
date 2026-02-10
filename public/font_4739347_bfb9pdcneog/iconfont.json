@@ -1,0 +1,513 @@
+{
+  "id": "4739347",
+  "name": "Odin",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "42709854",
+      "name": "DDGL",
+      "font_class": "DDGL",
+      "unicode": "e742",
+      "unicode_decimal": 59202
+    },
+    {
+      "icon_id": "42709870",
+      "name": " JXSTJPT",
+      "font_class": "JXSTJPT",
+      "unicode": "e73a",
+      "unicode_decimal": 59194
+    },
+    {
+      "icon_id": "42709869",
+      "name": " XSDDGL",
+      "font_class": "XSDDGL",
+      "unicode": "e73b",
+      "unicode_decimal": 59195
+    },
+    {
+      "icon_id": "42709864",
+      "name": " RYGL",
+      "font_class": "RYGL",
+      "unicode": "e73c",
+      "unicode_decimal": 59196
+    },
+    {
+      "icon_id": "42709868",
+      "name": " YKDD",
+      "font_class": "YKDD",
+      "unicode": "e73d",
+      "unicode_decimal": 59197
+    },
+    {
+      "icon_id": "42709867",
+      "name": " JCSJ",
+      "font_class": "JCSJ",
+      "unicode": "e73e",
+      "unicode_decimal": 59198
+    },
+    {
+      "icon_id": "42709866",
+      "name": " YFCGL",
+      "font_class": "YFCGL",
+      "unicode": "e73f",
+      "unicode_decimal": 59199
+    },
+    {
+      "icon_id": "42709865",
+      "name": " SCJH",
+      "font_class": "SCJH",
+      "unicode": "e740",
+      "unicode_decimal": 59200
+    },
+    {
+      "icon_id": "42709863",
+      "name": " CPGL",
+      "font_class": "CPGL",
+      "unicode": "e741",
+      "unicode_decimal": 59201
+    },
+    {
+      "icon_id": "42709871",
+      "name": " GZPZ",
+      "font_class": "GZPZ",
+      "unicode": "e739",
+      "unicode_decimal": 59193
+    },
+    {
+      "icon_id": "42709684",
+      "name": " CW",
+      "font_class": "CW",
+      "unicode": "e72f",
+      "unicode_decimal": 59183
+    },
+    {
+      "icon_id": "42709685",
+      "name": " MBGL",
+      "font_class": "MBGL",
+      "unicode": "e730",
+      "unicode_decimal": 59184
+    },
+    {
+      "icon_id": "42709686",
+      "name": " CLGL",
+      "font_class": "CLGL",
+      "unicode": "e731",
+      "unicode_decimal": 59185
+    },
+    {
+      "icon_id": "42709689",
+      "name": " JXSYKJH",
+      "font_class": "JXSYKJH",
+      "unicode": "e732",
+      "unicode_decimal": 59186
+    },
+    {
+      "icon_id": "42709690",
+      "name": " SJBBT",
+      "font_class": "SJBBT",
+      "unicode": "e733",
+      "unicode_decimal": 59187
+    },
+    {
+      "icon_id": "42709691",
+      "name": " TYNL",
+      "font_class": "TYNL",
+      "unicode": "e734",
+      "unicode_decimal": 59188
+    },
+    {
+      "icon_id": "42709692",
+      "name": " JXSGL",
+      "font_class": "JXSGL",
+      "unicode": "e735",
+      "unicode_decimal": 59189
+    },
+    {
+      "icon_id": "42709693",
+      "name": " GZT",
+      "font_class": "GZT",
+      "unicode": "e736",
+      "unicode_decimal": 59190
+    },
+    {
+      "icon_id": "42709694",
+      "name": " XSZJHGL",
+      "font_class": "XSZJHGL",
+      "unicode": "e737",
+      "unicode_decimal": 59191
+    },
+    {
+      "icon_id": "42709695",
+      "name": " XTGL",
+      "font_class": "XTGL",
+      "unicode": "e738",
+      "unicode_decimal": 59192
+    },
+    {
+      "icon_id": "42640237",
+      "name": "Fill-PhotoShoot",
+      "font_class": "Fill-PhotoShoot",
+      "unicode": "e729",
+      "unicode_decimal": 59177
+    },
+    {
+      "icon_id": "42640235",
+      "name": "SSRW",
+      "font_class": "SSRW",
+      "unicode": "e72a",
+      "unicode_decimal": 59178
+    },
+    {
+      "icon_id": "42640236",
+      "name": "SGJD",
+      "font_class": "SGJD",
+      "unicode": "e72b",
+      "unicode_decimal": 59179
+    },
+    {
+      "icon_id": "42640234",
+      "name": "Save",
+      "font_class": "Save",
+      "unicode": "e72c",
+      "unicode_decimal": 59180
+    },
+    {
+      "icon_id": "42640233",
+      "name": "Screening",
+      "font_class": "Screening",
+      "unicode": "e72d",
+      "unicode_decimal": 59181
+    },
+    {
+      "icon_id": "42640232",
+      "name": "XSRW",
+      "font_class": "XSRW",
+      "unicode": "e72e",
+      "unicode_decimal": 59182
+    },
+    {
+      "icon_id": "42639984",
+      "name": " CheckOutlined",
+      "font_class": "CheckOutlined1",
+      "unicode": "e71f",
+      "unicode_decimal": 59167
+    },
+    {
+      "icon_id": "42639979",
+      "name": " YSWC",
+      "font_class": "YSWC",
+      "unicode": "e720",
+      "unicode_decimal": 59168
+    },
+    {
+      "icon_id": "42639978",
+      "name": " ZGD",
+      "font_class": "ZGD",
+      "unicode": "e721",
+      "unicode_decimal": 59169
+    },
+    {
+      "icon_id": "42639977",
+      "name": " MDYS",
+      "font_class": "MDYS",
+      "unicode": "e722",
+      "unicode_decimal": 59170
+    },
+    {
+      "icon_id": "42639976",
+      "name": " YSCLDSP",
+      "font_class": "YSCLDSP",
+      "unicode": "e723",
+      "unicode_decimal": 59171
+    },
+    {
+      "icon_id": "42639972",
+      "name": " YSBPCL",
+      "font_class": "YSBPCL",
+      "unicode": "e724",
+      "unicode_decimal": 59172
+    },
+    {
+      "icon_id": "42639974",
+      "name": " SQYS",
+      "font_class": "SQYS",
+      "unicode": "e725",
+      "unicode_decimal": 59173
+    },
+    {
+      "icon_id": "42639975",
+      "name": " PhotoShoot",
+      "font_class": "PhotoShoot",
+      "unicode": "e726",
+      "unicode_decimal": 59174
+    },
+    {
+      "icon_id": "42639971",
+      "name": " Fulfillment",
+      "font_class": "Fulfillment",
+      "unicode": "e727",
+      "unicode_decimal": 59175
+    },
+    {
+      "icon_id": "42639970",
+      "name": " PhoneOutlined",
+      "font_class": "PhoneOutlined",
+      "unicode": "e728",
+      "unicode_decimal": 59176
+    },
+    {
+      "icon_id": "42639829",
+      "name": " YSJL",
+      "font_class": "YSJL",
+      "unicode": "e71e",
+      "unicode_decimal": 59166
+    },
+    {
+      "icon_id": "42476525",
+      "name": "Sheet",
+      "font_class": "Sheet",
+      "unicode": "e71d",
+      "unicode_decimal": 59165
+    },
+    {
+      "icon_id": "42476445",
+      "name": "SwitcherOutlined",
+      "font_class": "SwitcherOutlined",
+      "unicode": "e717",
+      "unicode_decimal": 59159
+    },
+    {
+      "icon_id": "42476444",
+      "name": "UpperOutlined",
+      "font_class": "UpperOutlined",
+      "unicode": "e719",
+      "unicode_decimal": 59161
+    },
+    {
+      "icon_id": "42476443",
+      "name": "MoreHorizontal",
+      "font_class": "MoreHorizontal",
+      "unicode": "e71b",
+      "unicode_decimal": 59163
+    },
+    {
+      "icon_id": "42476442",
+      "name": "RightOutlined",
+      "font_class": "RightOutlined",
+      "unicode": "e71c",
+      "unicode_decimal": 59164
+    },
+    {
+      "icon_id": "42476012",
+      "name": "FilterExpand",
+      "font_class": "FilterExpand",
+      "unicode": "e70b",
+      "unicode_decimal": 59147
+    },
+    {
+      "icon_id": "42476011",
+      "name": "FilterCollapse",
+      "font_class": "FilterCollapse",
+      "unicode": "e710",
+      "unicode_decimal": 59152
+    },
+    {
+      "icon_id": "42475902",
+      "name": "MenuFold",
+      "font_class": "huaban",
+      "unicode": "e711",
+      "unicode_decimal": 59153
+    },
+    {
+      "icon_id": "42475342",
+      "name": " CheckOutlined",
+      "font_class": "CheckOutlined",
+      "unicode": "e6fb",
+      "unicode_decimal": 59131
+    },
+    {
+      "icon_id": "42475343",
+      "name": " CheckCircleFilled",
+      "font_class": "CheckCircleFilled",
+      "unicode": "e6fc",
+      "unicode_decimal": 59132
+    },
+    {
+      "icon_id": "42475344",
+      "name": " CaretRightOutlined",
+      "font_class": "CaretRightOutlined",
+      "unicode": "e6fd",
+      "unicode_decimal": 59133
+    },
+    {
+      "icon_id": "42475345",
+      "name": " CalendarOutlined",
+      "font_class": "CalendarOutlined",
+      "unicode": "e6fe",
+      "unicode_decimal": 59134
+    },
+    {
+      "icon_id": "42475346",
+      "name": " BellOutlined",
+      "font_class": "BellOutlined",
+      "unicode": "e6ff",
+      "unicode_decimal": 59135
+    },
+    {
+      "icon_id": "42475347",
+      "name": " ClockCircleOutlined",
+      "font_class": "ClockCircleOutlined",
+      "unicode": "e700",
+      "unicode_decimal": 59136
+    },
+    {
+      "icon_id": "42475348",
+      "name": " DownOutlined",
+      "font_class": "DownOutlined",
+      "unicode": "e701",
+      "unicode_decimal": 59137
+    },
+    {
+      "icon_id": "42475349",
+      "name": " EyeOutlined",
+      "font_class": "EyeOutlined",
+      "unicode": "e702",
+      "unicode_decimal": 59138
+    },
+    {
+      "icon_id": "42475350",
+      "name": " DeleteOutlined",
+      "font_class": "DeleteOutlined",
+      "unicode": "e703",
+      "unicode_decimal": 59139
+    },
+    {
+      "icon_id": "42475351",
+      "name": " CloseOutlined",
+      "font_class": "CloseOutlined",
+      "unicode": "e704",
+      "unicode_decimal": 59140
+    },
+    {
+      "icon_id": "42475352",
+      "name": " FileFilled",
+      "font_class": "FileFilled",
+      "unicode": "e705",
+      "unicode_decimal": 59141
+    },
+    {
+      "icon_id": "42475353",
+      "name": " EyeInvisibleOutlined",
+      "font_class": "EyeInvisibleOutlined",
+      "unicode": "e706",
+      "unicode_decimal": 59142
+    },
+    {
+      "icon_id": "42475354",
+      "name": " FileArea",
+      "font_class": "FileArea",
+      "unicode": "e707",
+      "unicode_decimal": 59143
+    },
+    {
+      "icon_id": "42475355",
+      "name": " MoreVertical",
+      "font_class": "MoreVertical",
+      "unicode": "e708",
+      "unicode_decimal": 59144
+    },
+    {
+      "icon_id": "42475356",
+      "name": " LeftOutlined",
+      "font_class": "LeftOutlined",
+      "unicode": "e709",
+      "unicode_decimal": 59145
+    },
+    {
+      "icon_id": "42475357",
+      "name": " Mistake",
+      "font_class": "Mistake",
+      "unicode": "e70a",
+      "unicode_decimal": 59146
+    },
+    {
+      "icon_id": "42475359",
+      "name": " MoreOutlined",
+      "font_class": "MoreOutlined",
+      "unicode": "e70c",
+      "unicode_decimal": 59148
+    },
+    {
+      "icon_id": "42475360",
+      "name": " FileStatus",
+      "font_class": "FileStatus",
+      "unicode": "e70d",
+      "unicode_decimal": 59149
+    },
+    {
+      "icon_id": "42475361",
+      "name": " PlusOutlined",
+      "font_class": "PlusOutlined",
+      "unicode": "e70e",
+      "unicode_decimal": 59150
+    },
+    {
+      "icon_id": "42475362",
+      "name": " QuestionCircleOutlined",
+      "font_class": "QuestionCircleOutlined",
+      "unicode": "e70f",
+      "unicode_decimal": 59151
+    },
+    {
+      "icon_id": "42475365",
+      "name": " SearchOutlined",
+      "font_class": "SearchOutlined",
+      "unicode": "e712",
+      "unicode_decimal": 59154
+    },
+    {
+      "icon_id": "42475366",
+      "name": " Wrapper",
+      "font_class": "Wrapper",
+      "unicode": "e713",
+      "unicode_decimal": 59155
+    },
+    {
+      "icon_id": "42475367",
+      "name": " PaperClipOutlined",
+      "font_class": "PaperClipOutlined",
+      "unicode": "e714",
+      "unicode_decimal": 59156
+    },
+    {
+      "icon_id": "42475368",
+      "name": " UndoOutlined",
+      "font_class": "UndoOutlined",
+      "unicode": "e715",
+      "unicode_decimal": 59157
+    },
+    {
+      "icon_id": "42475369",
+      "name": " settings",
+      "font_class": "settings",
+      "unicode": "e716",
+      "unicode_decimal": 59158
+    },
+    {
+      "icon_id": "42475371",
+      "name": " UploadOutlined",
+      "font_class": "UploadOutlined",
+      "unicode": "e718",
+      "unicode_decimal": 59160
+    },
+    {
+      "icon_id": "42475373",
+      "name": " SwapRightOutlined",
+      "font_class": "SwapRightOutlined",
+      "unicode": "e71a",
+      "unicode_decimal": 59162
+    }
+  ]
+}

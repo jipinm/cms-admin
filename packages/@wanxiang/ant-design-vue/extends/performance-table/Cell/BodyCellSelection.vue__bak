@@ -1,0 +1,48 @@
+<template>
+  <Selection
+    :type="rowSelection.type"
+    :checked="isSelected"
+    :value="realRowKey"
+    @change="onChangeEvent"
+  ></Selection>
+</template>
+
+<script setup>
+  import { ref, computed } from 'vue'
+  import { useInjectTable } from '../context/TableContext'
+
+  import { useRowSelection } from '../hooks/useRowSelection'
+
+  import Selection from './Selection.vue'
+
+  const props = defineProps({
+    row: {},
+    realRowKey: {}
+  })
+
+  const { tableProps } = useInjectTable()
+
+  const isSelected = computed({
+    get() {
+      return rowSelection.value.selectedRowKeys.includes(props.realRowKey)
+    },
+    set(selected) {
+      let result
+      if (selected) {
+        result = rowSelection.value.selectedRowKeys.concat(props.realRowKey)
+      } else {
+        result = rowSelection.value.selectedRowKeys.filter((key) => key !== props.realRowKey)
+      }
+
+      rowSelection.value.onChange(result)
+
+      rowSelection.value.onSelect(props.row, selected, rowSelection.value.selectedRows)
+    }
+  })
+
+  const rowSelection = useRowSelection(tableProps)
+
+  const onChangeEvent = () => {
+    isSelected.value = !isSelected.value
+  }
+</script>

@@ -1,0 +1,7 @@
+{
+  "default": "zh-CN",
+  "langs": {
+    "en-GB": { "label": "English", "icon": "icon-fuhao-yingwen" },
+    "zh-CN": { "label": "中文", "icon": "icon-fuhao-zhongwen" }
+  }
+}

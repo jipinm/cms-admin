@@ -1,0 +1,113 @@
+.main-table-pagination {
+  display: flex;
+  font-size: 14px;
+  font-weight: 330;
+  line-height: 22px;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0em;
+  font-variation-settings: 'opsz' auto;
+  /* 文字色/次要信息 */
+  color: rgba(8, 18, 37, 0.65);
+  margin-right: 8px !important;
+  margin-bottom: 12px !important;
+  // 分页器的页码
+  .ant-pagination-item {
+    border-radius: 2px;
+    a {
+      color: rgba(8, 18, 37, 0.65);
+    }
+  }
+  .ant-pagination-item-active {
+    border-radius: 2px;
+    opacity: 1;
+    box-sizing: border-box;
+    border-color: rgba(8, 18, 37, 0.65);
+    a {
+      color: rgba(8, 18, 37, 0.88);
+    }
+  }
+  .ant-pagination-item-active:hover {
+    border-radius: 2px;
+    opacity: 1;
+    box-sizing: border-box;
+    border-color: rgba(8, 18, 37, 0.65);
+    a {
+      color: rgba(8, 18, 37, 0.88);
+    }
+  }
+  .ant-pagination-jump-prev-custom-icon {
+    display: flex;
+    align-items: center;
+  }
+  .ant-pagination-jump-next-custom-icon {
+    display: flex;
+    align-items: center;
+  }
+  .ant-pagination-item-ellipsis {
+    width: fit-content;
+  }
+  .ant-pagination-item-link {
+    opacity: 0.45;
+  }
+}
+.main-table-pagination .ant-pagination-options {
+  display: flex;
+  text-align: center;
+  align-items: center;
+  .ant-pagination-options-quick-jumper {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    input {
+      border-radius: 2px;
+    }
+  }
+  .ant-pagination-options-size-changer {
+    width: fit-content !important;
+    overflow: visible;
+    .ant-select-selector {
+      width: fit-content;
+      overflow: visible;
+      *:not(.ant-select-selection-search-input) {
+        width: fit-content;
+        overflow: visible;
+      }
+      // *.ant-select-selection-search-input {
+      //   width: fit-content;
+      //   overflow: hidden;
+      // }
+    }
+    .ant-select-selection-item {
+      color: rgba(8, 18, 37, 0.65);
+      width: fit-content;
+      overflow: visible;
+    }
+    .ant-select-dropdown {
+      width: fit-content !important;
+      overflow: visible;
+      > div {
+        width: 100%;
+        .rc-virtual-list {
+          width: 100%;
+          .rc-virtual-list-holder {
+            width: 100%;
+            > div {
+              width: 100%;
+              .rc-virtual-list-holder-inner {
+                width: 100%;
+                * {
+                  padding-left: 2px !important;
+                  padding-right: 2px !important;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  .ant-select-selector {
+    border-color: #e5e7eb !important;
+  }
+}

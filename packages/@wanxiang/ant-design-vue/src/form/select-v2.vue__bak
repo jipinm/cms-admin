@@ -1,0 +1,17 @@
+<template>
+  <el-select-v2 v-model="myValue" v-bind="rawAttrs">
+    <slot></slot>
+  </el-select-v2>
+</template>
+<script setup name="SelectV2">
+import { ASelectV2 } from 'ant-design-vue'
+import { useModel, useAttrs } from 'vue'
+
+const props = defineProps({
+  modelValue: {}
+})
+
+const myValue = useModel(props, 'modelValue')
+
+const rawAttrs = useAttrs()
+</script>

@@ -1,0 +1,10 @@
+import { Table as ATable, TableColumn as ATableColumn } from 'ant-design-vue'
+
+// Table.name = 'Table'
+// TableColumn.name = 'TableColumn'
+const Table = { ...ATable, name: 'Table' }
+const TableColumn = { ...ATableColumn, name: 'TableColumn' }
+
+export default Table
+
+export { TableColumn }

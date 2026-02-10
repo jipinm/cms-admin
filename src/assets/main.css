@@ -1,0 +1,243 @@
+@import './base.css';
+
+@font-face {
+  font-family: 'iconfont'; /* Project id 4739347 */
+  src:
+    url('iconfont.woff2?t=1733395304390') format('woff2'),
+    url('iconfont.woff?t=1733395304390') format('woff'),
+    url('iconfont.ttf?t=1733395304390') format('truetype'),
+    url('iconfont.svg?t=1733395304390#iconfont') format('svg');
+}
+
+/*@tailwind base;*/
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: MiSans-Regular;
+  src: url('./fonts/MiSans-Regular.otf');
+}
+@font-face {
+  font-family: MiSans-Medium;
+  src: url('./fonts/MiSans-Medium.otf');
+}
+@font-face {
+  font-family: MiSans-Semibold;
+  src: url('./fonts/MiSans-Semibold.otf');
+}
+
+#app .splitpanes--vertical > .splitpanes__splitter {
+  min-width: 10px;
+  /* cursor: col-resize; */
+  background-color: transparent;
+}
+
+#subapp-container {
+  max-height: 100vh;
+  height: 100%;
+  overflow: auto;
+}
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: baseline; /* 2 */
+}
+
+#app {
+  /* max-width: 1280px; */
+  margin: 0 auto;
+  font-weight: normal;
+  height: 100%;
+  color: #081225;
+  font-size: 14px;
+}
+
+a,
+.green {
+  text-decoration: none;
+  /* color: hsla(160, 100%, 37%, 1); */
+  color: #081225;
+  transition: 0.4s;
+  padding: 3px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    /* background-color: hsla(160, 100%, 37%, 0.2); */
+    /* background-color: #f0f3f4; */
+    color: rgba(8, 18, 37, 0.88);
+  }
+}
+.main-table-pagination .ant-pagination-item-active a:hover {
+  background-color: #f0f3f4;
+}
+.ant-upload-list-item-actions a:hover {
+  /* background-color: #f0f3f4; */
+  background-color: rgba(0, 0, 0, 0.1);
+}
+/* @media (min-width: 1024px) {
+  body {
+    display: flex;
+    place-items: center;
+  }
+
+  #app {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+} */
+
+#adminui-main .ant-card-bordered {
+  border: none;
+}
+
+#adminui-main .form-item .ant-form-item-row {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 去除Ant Design Vue Input组件点击后的蓝色背景 */
+input:-internal-autofill-previewed,
+input:-internal-autofill-selected {
+  -webkit-text-fill-color: #2a2d33;
+  transition: background-color 5000s ease-out 0.5s;
+}
+
+body *::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  margin-right: 2px;
+}
+body *::-webkit-scrollbar-track {
+  background: #fff;
+  border-radius: 2px;
+}
+
+body *::-webkit-scrollbar-thumb {
+  background: rgb(8, 18, 37, 0.15);
+  border-radius: 10px;
+}
+
+body *::-webkit-scrollbar-thumb:hover {
+  background: rgb(8, 18, 37, 0.25);
+}
+
+body *::-webkit-scrollbar-corner {
+  background: #fff;
+}
+
+#adminui-main .ant-drawer-body {
+  margin-right: -6px;
+  width: 100%;
+}
+
+#adminui-main .ant-drawer-footer {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+#adminui-main .ant-drawer-body::-webkit-scrollbar {
+  width: 6px;
+  display: block;
+}
+
+#adminui-main .ant-drawer-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#adminui-main .ant-drawer-body::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+}
+
+/* 抽屉内容区域的滚动条样式 */
+#adminui-main .ant-drawer-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+#adminui-main .ant-drawer-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#adminui-main .ant-drawer-content::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+}
+
+#adminui-main .ant-form-item {
+  margin-bottom: 16px !important;
+}
+
+.ant-drawer-body .ant-card {
+  background-color: #f5f5f5 !important;
+}
+
+.ant-drawer-body .main-view-table {
+  margin: 0 !important;
+}
+
+.ant-table-wrapper .ant-table .ant-table-title,
+.ant-table-wrapper .ant-table .ant-table-header {
+  border-radius: 2px !important;
+}
+
+.ant-btn {
+  box-shadow: none !important;
+}
+
+.ant-table-wrapper .ant-table-container table > thead > tr:first-child > *:first-child {
+  border-radius: 2px !important;
+}
+.ant-table-wrapper .ant-table-container table > thead > tr:first-child > *:last-child {
+  border-radius: 2px !important;
+}
+
+.ant-table-wrapper table {
+  border-radius: 2px !important;
+}
+
+:where(.css-dev-only-do-not-override-1yiqgmg).ant-menu .ant-menu-item,
+:where(.css-dev-only-do-not-override-1yiqgmg).ant-menu .ant-menu-submenu,
+:where(.css-dev-only-do-not-override-1yiqgmg).ant-menu .ant-menu-submenu-title {
+  border-radius: 2px !important;
+}
+
+/* TODO 标签栏底部边线拉通，目前引起了其他模块样式异常，等后续版本修复 */
+/* .ant-tabs .ant-tabs-tab{
+  margin: 0 0 0 32px !important;
+}
+
+.ant-card .ant-card-head{
+  padding: 0 !important;
+} */
+
+.ant-modal .ant-modal-header {
+  margin-bottom: 12px !important;
+}
+
+.ant-modal .chery-search {
+  padding: 0 !important;
+}
+
+/* .ant-form-item{
+  margin-bottom:  16px !important;
+} */
+
+/* 弹窗内的表格左右边距为0 */
+.ant-modal .dynamic-table-container {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* .ant-drawer-body .contentView .ant-table-wrapper,.ant-drawer-body .content .ant-table-wrapper{
+  margin-left: -16px !important;
+  margin-right: -16px !important;
+} */
+
+.ant-drawer-body .ant-card-body {
+  background: white !important;
+}

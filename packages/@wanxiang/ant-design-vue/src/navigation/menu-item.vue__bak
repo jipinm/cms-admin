@@ -1,0 +1,14 @@
+<template>
+  <AMenuItem v-bind="rawAttrs">
+    <template #title><slot name="title"></slot></template><slot></slot
+  ></AMenuItem>
+</template>
+
+<script setup name="MenuItem">
+import { useAttrs, getCurrentInstance } from 'vue'
+import { MenuItem as AMenuItem } from 'ant-design-vue'
+
+const rawAttrs = useAttrs()
+
+console.log(getCurrentInstance())
+</script>

@@ -1,0 +1,408 @@
+// 业务路由
+const router = [
+  {
+    key: 'test',
+    path: '/test',
+    meta: {
+      icon: 'targetManage',
+      title: 'test'
+    },
+    children: [
+      {
+        key: 'storeAcceptance',
+        path: 'storeAcceptance',
+        component: 'storeAcceptance/index',
+        meta: {
+          title: 'test'
+        }
+      },
+    ]
+  },
+  {
+    key: 'gallery',
+    path: '/gallery',
+    component: 'gallery/index',
+    meta: {
+      icon: 'targetManage',
+      title: '工作台'
+    }
+  },
+  {
+    key: 'network',
+    path: '/network',
+    meta: {
+      icon: 'targetManage',
+      title: '网络建设管理'
+    },
+    children: [
+      {
+        key: 'home',
+        path: 'home',
+        component: 'network/service/index',
+        meta: {
+          title: '服务'
+        }
+      },
+    ]
+  },
+  {
+    key: 'system',
+    path: '/system',
+    meta: {
+      icon: 'targetManage',
+      title: '系统管理'
+    },
+    children: [
+      {
+        key: 'menu',
+        path: 'menu',
+        component: 'system/menu/index',
+        meta: {
+          title: '菜单管理'
+        }
+      },
+      {
+        key: 'post',
+        path: 'post',
+        component: 'system/post/index',
+        meta: {
+          title: '岗位管理'
+        }
+      },
+      {
+        key: 'role',
+        path: 'role',
+        component: 'system/role/index',
+        meta: {
+          title: '角色管理'
+        }
+      },
+      {
+        key: 'org',
+        path: 'org',
+        component: 'system/org/index',
+        meta: {
+          title: '组织管理'
+        }
+      },
+      {
+        key: 'platform',
+        path: 'platform',
+        component: 'system/platform/index',
+        meta: {
+          title: '平台用户管理'
+        }
+      },
+      {
+        key: 'dataSharing',
+        path: 'dataSharing',
+        component: 'system/dataSharing/index',
+        meta: {
+          title: '数据共享配置'
+        }
+      },
+      {
+        key: 'region',
+        path: 'region',
+        component: 'system/region/index',
+        meta: {
+          title: '大区管理'
+        }
+      },
+      {
+        key: 'sysAreaSet',
+        path: 'sysAreaSet',
+        component: 'system/area/sysAreaSet',
+        meta: {
+          title: '行政区划设置'
+        }
+      },
+      {
+        key: 'sysAreaData',
+        path: 'sysAreaData',
+        component: 'system/area/sysAreaData',
+        meta: {
+          title: '行政区划数据'
+        }
+      },
+      {
+        key: 'dict',
+        path: 'dict',
+        component: 'system/dict/index',
+        meta: {
+          title: '字典管理'
+        }
+      },
+      {
+        key: 'templateMgt',
+        path: 'templateMgt',
+        meta: {
+          title: '模版管理'
+        },
+        children: [
+          {
+            key: 'construction',
+            path: 'construction',
+            component: 'templateMgt/construction/index',
+            meta: {
+              title: '施工阶段'
+            }
+          },
+          {
+            key: 'accept',
+            path: 'accept',
+            component: 'templateMgt/accept/index',
+            meta: {
+              title: '验收材料'
+            }
+          },
+          {
+            key: 'storefront',
+            path: 'storefront',
+            component: 'templateMgt/storefront/index',
+            meta: {
+              title: '店面建设'
+            }
+          },
+          {
+            key: 'device',
+            path: 'device',
+            component: 'templateMgt/device/index',
+            meta: {
+              title: '设备工具'
+            }
+          }
+        ]
+      },
+      {
+        key: 'standardMgt',
+        path: 'standardMgt',
+        meta: {
+          title: '标准项管理'
+        },
+        children: [
+          {
+            key: 'standardAccept',
+            path: 'accept',
+            component: 'standardMgt/accept/index',
+            meta: {
+              title: '验收标准项管理'
+            }
+          },
+          {
+            key: 'standardPoint',
+            path: 'point',
+            component: 'standardMgt/point/index',
+            meta: {
+              title: '点位标准项管理'
+            }
+          },
+        ]
+      },
+    ]
+  },
+  {
+    key: 'dms',
+    path: '/dms',
+    meta: {
+      icon: 'targetManage',
+      title: 'DMS'
+    },
+    children: []
+  },
+  {
+    key: 'gen',
+    path: '/gen',
+    meta: {
+      icon: 'targetManage',
+      title: '开发平台'
+    },
+    children: [
+      {
+        key: 'datasource',
+        path: 'datasource',
+        component: 'gen/datasource/index',
+        meta: {
+          title: '数据源管理'
+        }
+      },
+      {
+        key: 'create-table',
+        path: 'create-table',
+        component: 'gen/create-table/index',
+        meta: {
+          title: '数据表管理'
+        }
+      },
+      {
+        key: 'table',
+        path: 'table',
+        component: 'gen/table/index',
+        meta: {
+          title: '代码生成'
+        }
+      },
+      {
+        key: 'gener',
+        path: 'gener',
+        component: 'gen/gener/index',
+        meta: {
+          title: '生成页面',
+          hidden: true
+        }
+      },
+      {
+        key: 'metadata',
+        path: 'metadata',
+        meta: {
+          title: '元数据管理'
+        },
+        children: [
+          {
+            key: 'field-type',
+            path: 'field-type',
+            component: 'gen/metadata/field-type/index',
+            meta: {
+              title: '字段管理'
+            }
+          },
+          {
+            key: 'template',
+            path: 'template',
+            component: 'gen/metadata/template/index',
+            meta: {
+              title: '模板管理'
+            }
+          },
+          {
+            key: 'group',
+            path: 'group',
+            component: 'gen/metadata/group/index',
+            meta: {
+              title: '模板分组'
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    key: 'dealerMgt',
+    path: '/dealerMgt',
+    meta: {
+      icon: 'targetManage',
+      title: '经销商管理'
+    },
+    children: [
+      {
+        key: 'commonNet',
+        path: 'commonNet',
+        component: 'dealerMgt/commonNet/index',
+        meta: {
+          title: '共网管理'
+        }
+      },
+      {
+        key: 'deliveryAddress',
+        path: 'deliveryAddress',
+        component: 'dealerMgt/deliveryAddress/index',
+        meta: {
+          title: '经销商收货地址'
+        }
+      },
+      {
+        key: 'fileMgt',
+        path: 'fileMgt',
+        component: 'dealerMgt/fileMgt/index',
+        meta: {
+          title: '经销商档案管理'
+        }
+      },
+      {
+        key: 'fileMgtDetail',
+        path: 'fileMgtDetail',
+        component: 'dealerMgt/fileMgt/fileMgtDetail',
+        meta: {
+          title: '经销商档案详情',
+          hidden: true
+        }
+      },
+      {
+        key: 'groupInfo',
+        path: 'groupInfo',
+        component: 'dealerMgt/groupInfo/index',
+        meta: {
+          title: '经销商集团维护'
+        }
+      },
+      {
+        key: 'saleAuth',
+        path: 'saleAuth',
+        component: 'dealerMgt/saleAuth/index',
+        meta: {
+          title: '销售经营权限维护'
+        }
+      },
+      {
+        key:'saleAuthdetail',
+        path:'saleAuthdetail',
+        component:'dealerMgt/saleAuth/detail',
+        meta:{
+          title:"销售经营权限维护详情",
+          hidden: true
+        }
+      },
+      {
+        key: 'stashMgt',
+        path: 'stashMgt',
+        component: 'dealerMgt/stashMgt/index',
+        meta: {
+          title: '仓库管理'
+        }
+      },
+      {
+        key: 'storeInfo',
+        path: 'storeInfo',
+        component: 'dealerMgt/storeInfo/index',
+        meta: {
+          title: '门店管理'
+        }
+      },
+      {
+        key: 'supportTeam',
+        path: 'supportTeam',
+        component: 'dealerMgt/supportTeam/index',
+        meta: {
+          title: '经销商支持团队维护'
+        }
+      },
+      {
+        key: 'supportTeamDetail',
+        path: 'supportTeamDetail',
+        component: 'dealerMgt/supportTeam/detail',
+        meta: {
+          title: '经销商销售团队维护详情',
+          hidden: true
+        }
+      },
+      {
+        key: 'twoNet',
+        path: 'twoNet',
+        component: 'dealerMgt/twoNet/index',
+        meta: {
+          title: '经销商二网信息'
+        }
+      },
+      {
+        key: 'serverTwoNet',
+        path: 'serverTwoNet',
+        component: 'dealerMgt/serverTwoNet/index',
+        meta: {
+          title: '经销商二网服务信息'
+        }
+      }
+    ]
+  }
+]
+
+export default router

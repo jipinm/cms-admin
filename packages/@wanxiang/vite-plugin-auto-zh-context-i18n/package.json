@@ -1,0 +1,33 @@
+{
+  "name": "@wanxiang/vite-plugin-auto-zh-context-i18n",
+  "version": "1.0.9",
+  "description": "vite-plugin-auto-zh-context-i18n 一键式实现项目的国际化 语言包 处理的过程",
+  "main": "index.js",
+  "bin": {
+    "i18n": "bin/i18n.js"
+  },
+  "keywords": [
+    "vite",
+    "vite-plugin-auto-zh-context-i18n"
+  ],
+  "repository": {
+    "url": "https://paas-gitlab.mychery.com/wanxiang/plugin/vite-plugin-auto-zh-context-i18n"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^0.27.2",
+    "colors": "^1.4.0",
+    "commander": "^9.4.0",
+    "openai": "^3.2.1",
+    "ora": "^5.4.1",
+    "path": "^0.12.7"
+  },
+  "devDependencies": {
+    "hash-sum": "^2.0.0",
+    "jest": "^26.6.3",
+    "jest-worker": "^27.0.6",
+    "loader-utils": "2.0.4",
+    "memfs": "^3.2.2",
+    "vue-loader": "^15.9.6"
+  }
+}

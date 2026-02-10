@@ -1,0 +1,67 @@
+<template>
+  <Selection
+    :type="rowSelection.type"
+    :checked="isSelectAll"
+    :indeterminate="indeterminate"
+    @change="onChangeEvent"
+    v-if="rowSelection.type !== 'radio'"
+  ></Selection>
+</template>
+
+<script setup>
+  import { useInjectTable } from '../context/TableContext'
+
+  import { useRowSelection } from '../hooks/useRowSelection'
+
+  import Selection from './Selection.vue'
+
+  const props = defineProps({
+    row: {},
+    realRowKey: {}
+  })
+
+  const { tableProps, getRowKey } = useInjectTable()
+
+  const rowSelection = useRowSelection(tableProps)
+
+  const selectedKeysMap = computed(() => {
+    return rowSelection.value.selectedRowKeys.reduce((acc, key) => {
+      acc[key] = true
+      return acc
+    }, {})
+  })
+
+  const isSelectAll = computed({
+    get() {
+      return (
+        tableProps.dataSource.length &&
+        tableProps.dataSource.every((data) => selectedKeysMap.value[getRowKey.value(data)])
+      )
+    },
+    set(selected) {
+      let changeRows
+      if (selected) {
+        changeRows = tableProps.dataSource.filter(
+          (data) => !selectedKeysMap.value[getRowKey.value(data)]
+        )
+      } else {
+        changeRows = tableProps.dataSource.filter(
+          (data) => selectedKeysMap.value[getRowKey.value(data)]
+        )
+      }
+      rowSelection.value.onSelectAll(selected, rowSelection.value.selectedRows, changeRows)
+    }
+  })
+
+  const onChangeEvent = () => {
+    isSelectAll.value = !isSelectAll.value
+  }
+
+  const indeterminate = computed(() => {
+    return (
+      tableProps.dataSource.length > 0 &&
+      rowSelection.value.selectedRowKeys.length > 0 &&
+      rowSelection.value.selectedRowKeys.length < tableProps.dataSource.length
+    )
+  })
+</script>

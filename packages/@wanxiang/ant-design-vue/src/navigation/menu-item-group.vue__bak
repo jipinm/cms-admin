@@ -1,0 +1,12 @@
+<template>
+  <AMenuItemGroup v-bind="rawAttrs">
+    <template #title><slot name="title"></slot></template><slot></slot
+  ></AMenuItemGroup>
+</template>
+
+<script setup name="MenuItemGroup">
+import { useAttrs } from 'vue'
+import { MenuItemGroup as AMenuItemGroup } from 'ant-design-vue'
+
+const rawAttrs = useAttrs()
+</script>

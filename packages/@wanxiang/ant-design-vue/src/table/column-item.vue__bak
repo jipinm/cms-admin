@@ -1,0 +1,48 @@
+<template>
+  <!-- 组件内部取值存在与父级名称ATable关联 -->
+  <el-table-column
+    :prop="column.prop"
+    :label="column.label"
+    :width="column.width"
+    v-bind="getTableItemAttrs(column)"
+    :show-overflow-tooltip="!(column.showOverflowTooltip === false || column.prop === 'menu')"
+  >
+    <template #header>
+      <slot :name="`${column.prop}Header`"> {{ column.label }}</slot>
+    </template>
+
+    <template #default="{ row, $index }">
+      <template v-if="column.children?.length">
+        <template v-for="col in column.children" :key="col.prop">
+          <ColumnItem :column="col"> </ColumnItem>
+        </template>
+      </template>
+      <template v-else>
+        <slot :name="column.prop" :$index="$index" :row="row" :column="column">
+          {{
+            column.formatter
+              ? column.formatter(row, column)
+              : findByValue(column.options, row[column.prop], column.props, 'label')
+          }}
+        </slot>
+      </template>
+    </template>
+  </el-table-column>
+</template>
+<script>
+import { findByValue } from '../utils'
+import { TableColumn } from '../data/table'
+export default {
+  name: 'ColumnItem',
+  props: {
+    column: {}
+  },
+  methods: {
+    findByValue,
+    getTableItemAttrs(column) {
+      const { label, props, attrs, ...others } = column
+      return { ...others, ...attrs }
+    }
+  }
+}
+</script>

@@ -1,0 +1,15 @@
+<template>
+  <ATable v-bind="rawAttrs"
+    ><slot></slot>
+
+    <template #empyt><slot name="empty"></slot></template>
+    <template #append><slot name="append"></slot></template>
+  </ATable>
+</template>
+
+<script setup name="Table">
+import { useAttrs } from 'vue'
+import { ATable } from 'ant-design-vue'
+
+const rawAttrs = useAttrs()
+</script>

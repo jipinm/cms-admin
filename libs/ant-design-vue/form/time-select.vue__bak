@@ -1,0 +1,15 @@
+<template>
+  <ATimeSelect v-model="myValue" v-bind="rawAttrs"> </ATimeSelect>
+</template>
+<script setup name="TimeSelect">
+import { TimeSelect as ATimeSelect } from 'ant-design-vue'
+import { useModel, useAttrs } from 'vue'
+
+const props = defineProps({
+  modelValue: {}
+})
+
+const myValue = useModel(props, 'modelValue')
+
+const rawAttrs = useAttrs()
+</script>

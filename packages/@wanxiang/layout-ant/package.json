@@ -1,0 +1,24 @@
+{
+  "name": "@wanxiang/layout-ant",
+  "version": "2.3.71",
+  "main": "index.js",
+  "scripts": {
+    "prepack": "node scripts/inject-version.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@ant-design/icons-vue": "^7.0.1",
+    "@wanxiang/utils": "file:../utils",
+    "ant-design-vue": "^4.2.4",
+    "js-cookie": "^3.0.5",
+    "pinia": "^2.2.2",
+    "pinyin-pro": "^3.26.0",
+    "sortablejs": "^1.15.6",
+    "splitpanes": "^3.1.5",
+    "vue": "^3.4.29",
+    "vue-router": "^4.3.3"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}

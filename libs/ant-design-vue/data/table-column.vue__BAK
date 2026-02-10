@@ -1,0 +1,18 @@
+<template>
+  <ATableColumn v-bind="rawAttrs">
+    <template #default="scope">
+      <slot v-bind="scope"></slot>
+    </template>
+
+    <template #header="scope">
+      <slot v-bind="scope" name="header"></slot>
+    </template>
+  </ATableColumn>
+</template>
+
+<script setup name="TableColumn">
+import { useAttrs } from 'vue'
+import { ATableColumn } from 'ant-design-vue'
+
+const rawAttrs = useAttrs()
+</script>

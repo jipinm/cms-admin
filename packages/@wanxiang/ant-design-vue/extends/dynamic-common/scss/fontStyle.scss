@@ -1,0 +1,47 @@
+// 表格单元格文字
+.dynamic-table .ant-card-body {
+    font-weight: 330;
+  .p-table-cell__inner,
+  .p-table-cell__inner > span:not(.ant-tag) {
+    font-size: var(--table-font-size);
+    font-weight: 330;
+    line-height: 22px;
+    letter-spacing: 0em;
+    font-variation-settings: 'opsz' auto;
+    /* 文字色/次要信息 */
+    color: rgba(8, 18, 37, 0.65);
+  }
+  .p-table-cell__inner,
+  .p-table-cell__inner *:not(.ant-tag) {
+    font-size: var(--table-font-size);
+  }
+  .p-table-cell__inner *.ant-tag {
+    font-size: var(--tag-font-size);
+    border-radius: var(--table-border-radius);
+  }
+  .p-table-cell__inner .ant-select-selector,.ant-input {
+    border-radius: var(--table-border-radius);
+  }
+  .p-table-header-cell .p-table-cell__inner {
+    color: rgba(8, 18, 37, 0.88);
+  }
+  .p-table-cell__inner > div:not(.main-table-operations) > div {
+    word-break: break-all;
+  }
+  .dynamic-table__header .ant-btn {
+    border-radius: var(--table-border-radius);
+  }
+}
+.ant-popover #main-table-opts-content * {
+  font-size: var(--table-font-size);
+  line-height: 22px;
+}
+
+:where(.main-table-operations) .ant-btn:not([disabled]) {
+  // color: var(--primary-color);
+  color: #176BF8;
+  &:hover {
+    // color: var(--primary-color-hover);
+    color: #176BF8;
+  }
+}

@@ -1,0 +1,313 @@
+<!-- MainComponent.vue -->
+<template>
+  <!-- {{ searchFiedls }} -->
+  <SearchComp
+    v-if="useSearch"
+    v-model="searchForm"
+    :column="searchFiedls"
+    :btnList="btnList"
+    @query="opts.query"
+    @resetQuery="opts.resetQuery"
+    @formChange="opts.searchFormChange"
+  ></SearchComp>
+  <!-- {{ tableLoading }} -->
+  <TableComponent
+    :column="columns"
+    :searchForm="searchForm"
+    :dataSet="dataSet"
+    :operations="operations"
+    :headerOps="headerOps"
+    :ref="tableRef"
+    :pageObj="pageObj"
+    :loading="tableLoading"
+    @openEdit="openEdit"
+    @openShow="opts.openShow"
+    @openAdd="opts.openAdd"
+    @pageChange="opts.pageChange"
+    @onDisable="onDisable"
+    @onUndisable="onUndisable"
+    @onDelete="onDelete"
+    @onExport="opts.onDownload(downloadName)"
+  />
+  <!-- <span>这是一个界面</span> -->
+  <AddComp
+    :visible="open"
+    :title="opts.whatTitle()"
+    :fields="addFiedls"
+    :preprocessFields="opts.preprocessFields"
+    v-model:form="addQueryForm"
+    @submit="opts.toSave"
+    @close="opts.toClose"
+    ref="addRef"
+  >
+    <slot />
+  </AddComp>
+</template>
+
+<script setup>
+  import { onMounted, reactive, ref, h, computed, inject } from 'vue'
+  import TableComponent from './MainTable.vue'
+  import AddComp from './MainModal.vue'
+  import useTable3 from './utils/useTable3'
+  // import AddComp from '@/views/components/productManual/components/chery-add.vue'
+  import SearchComp from './chery-search.vue'
+  import { Tag, Button } from 'ant-design-vue'
+  import _ from 'lodash'
+  // import menu from '@/json/menu'
+  import menu from '@/router/systemRouter'
+  import { useRouter } from 'vue-router'
+  import dayjs from 'dayjs'
+
+  const props = defineProps({
+    column: {
+      type: Array,
+      default: () => {
+        return []
+      }
+    },
+    option: {
+      type: Array,
+      default: () => {
+        return []
+      }
+    },
+    selection: {
+      type: Boolean,
+      default: false
+    },
+    topMenu: {
+      type: Boolean,
+      default: true
+    },
+    extCommit: {
+      type: Boolean,
+      default: false
+    },
+    // 新增，编辑，审核页面的字段黑名单，如果prop在黑名单内则disable
+    blackList: {
+      type: Object,
+      default: () => {
+        return {
+          add: [],
+          edit: [],
+          audit: []
+        }
+      }
+    },
+    // useSearch控制table是否使用search组件，有的页面需要自定义search组件
+    useSearch: {
+      type: Boolean,
+      default: true
+    }
+  })
+
+  // 接口
+  const fetchlist = inject('fetchlist')
+  const addData = inject('addData')
+  const editData = inject('editData')
+  const download = inject('download')
+  const downloadTemplate = inject('downloadTemplate')
+  const importTemplate = inject('importTemplate')
+
+  // 需要引入的状态和事件处理逻辑，由useTableOperations统一维护
+  const {
+    searchForm,
+    dataSet,
+    open,
+    modalState,
+    addQueryForm,
+    addRef,
+    tableRef,
+    tableLoading,
+    pageObj,
+
+    opts
+  } = useTable3(
+    { fetchlist, addData, editData, download, downloadTemplate, importTemplate },
+    props.blackList,
+    props.column
+  )
+
+  const btnList = reactive({
+    list: true,
+    add: false,
+  })
+
+  // 得到下载名称
+  let downloadName = ''
+  const router = useRouter()
+  let routerKey = router.currentRoute.value.name
+  let routerLabel = ''
+  const tranverse = (menu) => {
+    if (!menu) return
+    menu.forEach((item) => {
+      if (item.key == routerKey) {
+        routerLabel = item.meta.title
+        return
+      }
+      tranverse(item.children)
+    })
+  }
+  tranverse(menu)
+  const timestamp = dayjs(new Date()).valueOf()
+  downloadName = `${routerLabel}_admin_${dayjs(new Date()).format('YYYYMMDD')}${timestamp.toString().slice(-6)}`
+  console.log('router now', downloadName)
+
+  // 需要在业务组件范围内维护的：column，addFiedls，searchFiedls，operations，headerOps
+  // table的数据展示字段
+  const columns = ref([])
+
+  // 对话框的数据字段
+  const addFiedls = ref([])
+
+  // 查询的数据字段
+  const searchFiedls = ref([])
+
+  // table的行内操作按钮
+  const operations = ref([])
+
+  // table的表头操作按钮
+  const headerOps = []
+
+  // 分column（不能深拷贝，会失去响应性）
+  const newColumn = props.column
+  newColumn.map((item) => {
+    if (item.label && !item.title) item.title = item.label
+    if (item.prop && !item.dataIndex) item.dataIndex = item.prop
+  })
+  columns.value = newColumn.filter((item) => {
+    return item.fieldStatue === 'show'
+  })
+  columns.value.map((item) => item.resizable = true)
+  addFiedls.value = newColumn.filter((item) => {
+    return item.isAdded == true
+  })
+  addFiedls.value.map((item) => {
+    item.originDisabled = item.disabled
+  })
+  searchFiedls.value = newColumn.filter((item) => {
+    return item.isSearch == true
+  })
+
+  onMounted(() => {
+    const newOptions = _.cloneDeep(props.option)
+    operations.value = newOptions.filter((item) => {
+      return ['edit', 'delete', 'disable', 'undisable', 'audit', 'show'].includes(item.key)
+    })
+    operations.value.map((item) => {
+      if (item.key == 'edit') item.emitName = 'openEdit'
+      if (item.key == 'delete') item.emitName = 'onDelete'
+      if (item.key == 'disable') item.emitName = 'onDisable'
+      if (item.key == 'undisable') item.emitName = 'onUndisable'
+      if (item.key == 'audit') item.emitName = 'openAudit'
+      if (item.key == 'show') item.emitName = 'openShow'
+    })
+    console.log('operations', operations.value)
+    const generateButton = (title, emitName) => {
+      return {
+        component: Button,
+        text: (keys) => title,
+        attrs: (keys) => {
+          return {
+            type: 'primary'
+          }
+        },
+        ons: (keys, emit) => {
+          return {
+            click: () => {
+              emit(emitName, keys)
+            }
+          }
+        }
+      }
+    }
+    if (addData) headerOps.push(generateButton('新建', 'openAdd'))
+    if (download) headerOps.push(generateButton('导出', 'onExport'))
+    if (downloadTemplate) headerOps.push(generateButton('导出模板', 'onExportTemplate'))
+    if (importTemplate) headerOps.push(generateButton('导入', 'onImport'))
+    opts.value.getFetchLits()
+  })
+
+  const onDisable = (record) => {
+    console.log('onDisable', record)
+    operations.value.forEach((item) => {
+      if (item.key == 'disable') {
+        item.bindFun(record, opts.value.getFetchLits)
+      }
+    })
+  }
+
+  const onUndisable = (record) => {
+    console.log('onUndisable', record)
+    operations.value.forEach((item) => {
+      if (item.key == 'undisable') {
+        item.bindFun(record, opts.value.getFetchLits)
+      }
+    })
+  }
+
+  const onDelete = (record) => {
+    console.log('onDelete', record)
+    operations.value.forEach((item) => {
+      if (item.key == 'delete') {
+        item.bindFun(record, opts.value.getFetchLits)
+      }
+    })
+  }
+
+  const openEdit = async (record) => {
+    console.log('record edit', record)
+    modalState.value = 'edit'
+    const cloneRecord = _.cloneDeep(record)
+    
+    const editPreprocess = operations.value.find((item) => item.key == 'edit')?.preprocess
+    if (editPreprocess) {
+      await editPreprocess(cloneRecord)
+    }
+    // 将时间字段转化为date，时间戳需要转化为数字
+    addFiedls.value.forEach((item) => {
+      if (item.type == 'singleDate') {
+        cloneRecord[item.dataIndex] = dayjs(Number(cloneRecord[item.dataIndex]))
+      }
+    })
+    console.log('cloneRecord', cloneRecord)
+    addQueryForm.value = cloneRecord
+    console.log('addQueryForm', addQueryForm.value)
+    opts.value.preprocessFields = opts.value.preprocessFields2
+    open.value = true
+  }
+
+  defineExpose({
+    dataSet: computed({
+      get: () => dataSet.value,
+      set: (val) => {
+        dataSet.value = val
+      }
+    }),
+    modalState: computed({
+      get: () => modalState.value,
+      set: (val) => {
+        modalState.value = val
+      }
+    }),
+    addQueryForm: computed({
+      get: () => addQueryForm.value,
+      set: (val) => {
+        addQueryForm.value = val
+      }
+    }),
+    getFetchLits: opts.value.getFetchLits,
+    queryForm: computed({
+      get: () => searchForm.value,
+      set: (val) => {
+        searchForm.value = val
+      }
+    }),
+    searchForm: computed({
+      get: () => searchForm.value,
+      set: (val) => {
+        searchForm.value = val
+      }
+    })
+  })
+</script>
